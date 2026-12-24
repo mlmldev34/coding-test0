@@ -12,19 +12,25 @@ for i in range(n):
     if i > 0 and prev == 0:
         tmp = tmp[::-1]
         
-    target = int(tmp, 2)
+    bin = int(tmp, 2)
     
-    if has_super[target]:
+    if has_super[bin]:
         out.append('WellKnown')
         prev = 1
     else:
         out.append('AdHoc')
         prev = 0
-        sub = target
-        while sub:
-            if not has_super[sub]:
-                has_super[sub] = True
-            sub = (sub - 1) & target
-        has_super[0] = True
+        has_super[bin] = True
+        stack = [bin]
+        while stack:
+            curr = stack.pop()
+            temp = curr
+            while temp:
+                lowbit = temp & -temp
+                nxt = curr ^ lowbit
+                if not has_super[nxt]:
+                    has_super[nxt] = True
+                    stack.append(nxt)
+                temp ^= lowbit
 
 sys.stdout.write('\n'.join(out) + '\n')
