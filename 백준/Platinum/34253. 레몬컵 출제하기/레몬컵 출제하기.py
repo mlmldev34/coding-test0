@@ -18,4 +18,5 @@ for i in range(1,n+1):
     a = True in [(bin & k) == bin for k in s]
     result[i]=int(a)
     print('WellKnown' if a else 'AdHoc')
-    s.append(bin)
+    if bin not in s:
+        s.append(bin)
