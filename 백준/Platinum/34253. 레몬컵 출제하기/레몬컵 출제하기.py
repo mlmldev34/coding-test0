@@ -15,11 +15,12 @@ for i in range(1,n+1):
         else:
             z=1
     bin = int(tmp if z==0 else tmp[::-1], 2)
-    a = False
-    for item in s:
-        a = (bin & item) == bin
-        if a:
-            break
+    a = bin in s
+    if not a:
+        for item in s:
+            a = (bin & item) == bin
+            if a:
+                break
     result[i]=int(a)
     print('WellKnown' if a else 'AdHoc')
     if bin not in s:
