@@ -1,3 +1,6 @@
+Max_bit = 20
+has_super = [False]*(1<<Max_bit)
+
 import sys
 input = sys.stdin.readline
 
@@ -15,12 +18,15 @@ for i in range(1,n+1):
         else:
             z=1
     bin = int(tmp if z==0 else tmp[::-1], 2)
-    a = bin in s
+    a = has_super[bin]
+
     if not a:
-        for item in s:
-            a = (bin & item) == bin
-            if a:
-                break
+        sub = bin
+        while sub:
+            has_super[sub] = True
+            sub = (sub-1)&bin
+        has_super[0] = True
+    
     result[i]=int(a)
     print('WellKnown' if a else 'AdHoc')
     if bin not in s:
