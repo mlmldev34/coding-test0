@@ -29,5 +29,4 @@ for i in range(1,n+1):
     
     result[i]=int(a)
     print('WellKnown' if a else 'AdHoc')
-    if bin not in s:
-        s.append(bin)
+    s.append(bin)
