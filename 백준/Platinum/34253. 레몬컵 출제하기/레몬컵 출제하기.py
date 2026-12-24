@@ -1,21 +1,30 @@
 import sys
 input = sys.stdin.readline
 
-n,k = map(int, input().split())
-s = []
-z = [0]*(n+1)
-result = [0]*(n+1)
-for i in range(1,n+1):
-    tmp = input()
-    if i==1:
-        z[i]=0
+n, k = map(int, input().split())
+has_super = [False] * (1 << k)
+
+prev = 0
+out = []
+
+for i in range(n):
+    tmp = input().rstrip()
+    if i > 0 and prev == 0:
+        tmp = tmp[::-1]
+        
+    target = int(tmp, 2)
+    
+    if has_super[target]:
+        out.append('WellKnown')
+        prev = 1
     else:
-        if result[i-1]==1:
-            z[i]=0
-        else:
-            z[i]=1
-    bin = int(tmp if z[i]==0 else tmp[::-1], 2)
-    a = True in [(bin & k) == bin for k in s]
-    result[i]=int(a)
-    print('WellKnown' if a else 'AdHoc')
-    s.append(bin)
+        out.append('AdHoc')
+        prev = 0
+        sub = target
+        while sub:
+            if not has_super[sub]:
+                has_super[sub] = True
+            sub = (sub - 1) & target
+        has_super[0] = True
+
+sys.stdout.write('\n'.join(out) + '\n')
